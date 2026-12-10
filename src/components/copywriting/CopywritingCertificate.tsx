@@ -12,9 +12,10 @@ import {
 
 type Props = {
   language: LanguageCode;
+  isDark: boolean;
 };
 
-export default function CopywritingCertificate({ language }: Props) {
+export default function CopywritingCertificate({ language, isDark }: Props) {
   const t = getCopywritingPageCopy(language);
   const showButton = hasCopywritingCertificateFile();
   const dir = language === "ar" ? "rtl" : "ltr";
@@ -22,11 +23,18 @@ export default function CopywritingCertificate({ language }: Props) {
   return (
     <section
       dir={dir}
-      className="py-16 px-4 sm:px-6 border-t border-[#2a2420]/10 bg-[#fffdf8]/60"
+      className={`py-16 px-4 md:px-8 border-t ${
+        isDark ? "border-white/[0.04] bg-black/30" : "border-slate-200 bg-white/70"
+      }`}
     >
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="font-display text-2xl font-bold text-[#1c1917]">{t.certificateTitle}</h2>
-        <p className="mt-4 text-[#44403c] leading-relaxed text-lg" lang={language === "ar" ? "ar" : "en"}>
+        <h2 className={`font-display text-2xl font-bold ${isDark ? "text-white" : "text-slate-900"}`}>
+          {t.certificateTitle}
+        </h2>
+        <p
+          className={`mt-4 leading-relaxed text-lg ${isDark ? "text-slate-300" : "text-slate-600"}`}
+          lang={language === "ar" ? "ar" : "en"}
+        >
           {t.certificateBody}
         </p>
         {showButton && COPYWRITING_CERTIFICATE_HREF && (
@@ -35,7 +43,7 @@ export default function CopywritingCertificate({ language }: Props) {
               href={COPYWRITING_CERTIFICATE_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-xl text-sm font-bold bg-[#c45c26] text-[#fffdf8] hover:bg-[#a84d1f] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c45c26] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffdf8] transition-colors"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-2xl text-sm font-bold font-mono bg-gradient-to-r from-cyber-neon to-emerald-500 text-slate-900 shadow-[0_10px_25px_-5px_rgba(0,255,204,0.25)]"
             >
               {t.certificateView}
             </a>

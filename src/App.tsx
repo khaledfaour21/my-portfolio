@@ -115,7 +115,12 @@ export default function App() {
       <Route
         path="/copywriting"
         element={
-          <CopywritingPage language={language} setLanguage={setLanguage} />
+          <CopywritingPage
+            language={language}
+            setLanguage={setLanguage}
+            isDark={isDark}
+            setIsDark={setIsDark}
+          />
         }
       />
       <Route

@@ -4,12 +4,16 @@ import { motion, AnimatePresence } from "motion/react";
 import { Sun, Moon, Globe, Check, Download, Menu, X, ChevronDown, Award } from "lucide-react";
 import { LanguageCode } from "../types";
 import { translations } from "../translations";
+import PortfolioSwitchButton from "./PortfolioSwitchButton";
+
+export type SiteSurface = "developer" | "copywriting";
 
 interface Props {
   language: LanguageCode;
   setLanguage: (lang: LanguageCode) => void;
   isDark: boolean;
   setIsDark: (dark: boolean) => void;
+  siteSurface?: SiteSurface;
 }
 
 const languages: { code: LanguageCode; name: string; flag: string; label: string }[] = [
@@ -19,7 +23,13 @@ const languages: { code: LanguageCode; name: string; flag: string; label: string
   { code: "nl", name: "Nederlands", flag: "🇳🇱", label: "NL" }
 ];
 
-export default function ThemeLanguageControls({ language, setLanguage, isDark, setIsDark }: Props) {
+export default function ThemeLanguageControls({
+  language,
+  setLanguage,
+  isDark,
+  setIsDark,
+  siteSurface = "developer",
+}: Props) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const t = translations[language];
@@ -86,58 +96,81 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between" dir={dir}>
         
         {/* Logo and Brand */}
-        <motion.div 
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-          className="flex flex-col items-start justify-center cursor-pointer group"
-        >
-          <span className={`font-display italic text-2xl font-black tracking-tight leading-none ${
-            isDark 
-              ? "text-white group-hover:text-cyber-neon transition-colors duration-300" 
-              : "text-slate-900 group-hover:text-emerald-700 transition-colors duration-300"
-          }`}>
-            K.Faour
-          </span>
-          <span className={`text-[8px] font-mono uppercase tracking-[0.3em] leading-none mt-2 transition-all duration-300 ${
-            isDark ? "text-white/40 group-hover:text-white/60" : "text-slate-500 group-hover:text-slate-800"
-          }`}>
-            Creative Technology & Management
-          </span>
-        </motion.div>
+        {siteSurface === "copywriting" ? (
+          <Link to="/copywriting" className="flex flex-col items-start justify-center group">
+            <motion.span
+              whileHover={{ scale: 1.02 }}
+              className={`font-display italic text-2xl font-black tracking-tight leading-none ${
+                isDark
+                  ? "text-white group-hover:text-cyber-neon transition-colors duration-300"
+                  : "text-slate-900 group-hover:text-emerald-700 transition-colors duration-300"
+              }`}
+            >
+              K.Faour
+            </motion.span>
+            <span
+              className={`text-[8px] font-mono uppercase tracking-[0.3em] leading-none mt-2 transition-all duration-300 ${
+                isDark ? "text-white/40 group-hover:text-white/60" : "text-slate-500 group-hover:text-slate-800"
+              }`}
+            >
+              Creative Technology & Management
+            </span>
+          </Link>
+        ) : (
+          <motion.div
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="flex flex-col items-start justify-center cursor-pointer group"
+          >
+            <span
+              className={`font-display italic text-2xl font-black tracking-tight leading-none ${
+                isDark
+                  ? "text-white group-hover:text-cyber-neon transition-colors duration-300"
+                  : "text-slate-900 group-hover:text-emerald-700 transition-colors duration-300"
+              }`}
+            >
+              K.Faour
+            </span>
+            <span
+              className={`text-[8px] font-mono uppercase tracking-[0.3em] leading-none mt-2 transition-all duration-300 ${
+                isDark ? "text-white/40 group-hover:text-white/60" : "text-slate-500 group-hover:text-slate-800"
+              }`}
+            >
+              Creative Technology & Management
+            </span>
+          </motion.div>
+        )}
 
         {/* Desktop Navigation - Ultra Clean & Elegant */}
         <nav className="hidden md:flex items-center gap-10">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => scrollToSection(item.id)}
-              className={`font-mono text-xs uppercase tracking-widest transition-all relative py-2 cursor-pointer group pb-1 font-semibold ${
-                isDark ? "text-slate-400 hover:text-cyber-neon" : "text-slate-600 hover:text-emerald-700"
-              }`}
-            >
-              <span>{item.label}</span>
-              <span className={`absolute bottom-0 left-0 w-0 h-[1.5px] transition-all duration-350 ease-out group-hover:w-full ${
-                isDark ? "bg-cyber-neon" : "bg-emerald-600"
-              }`} />
-            </button>
-          ))}
-          <Link
-            to="/copywriting"
-            className={`font-mono text-xs uppercase tracking-widest transition-all relative py-2 group pb-1 font-semibold ${
-              isDark ? "text-slate-400 hover:text-cyber-neon" : "text-slate-600 hover:text-emerald-700"
-            }`}
-          >
-            <span>{t.navCopywriting}</span>
-            <span className={`absolute bottom-0 left-0 w-0 h-[1.5px] transition-all duration-350 ease-out group-hover:w-full ${
-              isDark ? "bg-cyber-neon" : "bg-emerald-600"
-            }`} />
-          </Link>
+          {siteSurface === "developer" &&
+            navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`font-mono text-xs uppercase tracking-widest transition-all relative py-2 cursor-pointer group pb-1 font-semibold ${
+                  isDark ? "text-slate-400 hover:text-cyber-neon" : "text-slate-600 hover:text-emerald-700"
+                }`}
+              >
+                <span>{item.label}</span>
+                <span
+                  className={`absolute bottom-0 left-0 w-0 h-[1.5px] transition-all duration-350 ease-out group-hover:w-full ${
+                    isDark ? "bg-cyber-neon" : "bg-emerald-600"
+                  }`}
+                />
+              </button>
+            ))}
         </nav>
 
         {/* System Controls */}
-        <div className="hidden md:flex items-center gap-6">
-          
+        <div className="hidden md:flex items-center gap-4">
+          <PortfolioSwitchButton
+            target={siteSurface === "developer" ? "copywriting" : "developer"}
+            language={language}
+            isDark={isDark}
+          />
+
           {/* Tactile Segment Control - Apple Designer Level */}
           <div className={`flex rounded-full p-1 border relative transition-all duration-500 ${
             isDark 
@@ -244,20 +277,31 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
             </AnimatePresence>
           </div>
 
-          {/* Luxury Resume Link with Interactive Glowing State */}
-          <motion.button
-            onClick={triggerDownload}
-            whileHover={{ scale: 1.05, y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            className={`flex items-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-bold font-mono transition-all duration-300 bg-gradient-to-r from-cyber-neon to-emerald-500 text-slate-900 shadow-[0_10px_25px_-5px_rgba(0,255,204,0.3)] hover:shadow-[0_12px_30px_rgba(0,255,204,0.45)] cursor-pointer`}
-          >
-            <Download className="h-3.5 w-3.5 stroke-[2.5]" />
-            <span>DOWNLOAD CV</span>
-          </motion.button>
+          {siteSurface === "developer" && (
+            <motion.button
+              onClick={triggerDownload}
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              className={`flex items-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-bold font-mono transition-all duration-300 border ${
+                isDark
+                  ? "border-white/[0.08] bg-white/[0.04] text-slate-200 hover:bg-white/[0.08]"
+                  : "border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+              } cursor-pointer`}
+            >
+              <Download className="h-3.5 w-3.5 stroke-[2.5]" />
+              <span>DOWNLOAD CV</span>
+            </motion.button>
+          )}
         </div>
 
         {/* Mobile controls & toggle button */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="flex md:hidden items-center gap-2 shrink-0">
+          <PortfolioSwitchButton
+            target={siteSurface === "developer" ? "copywriting" : "developer"}
+            language={language}
+            isDark={isDark}
+            className="!px-3 !py-2 text-[10px] sm:text-xs max-w-[9.5rem] sm:max-w-none"
+          />
           <button
             onClick={() => setIsDark(!isDark)}
             className={`p-2.5 rounded-2xl border transition-all ${
@@ -277,15 +321,17 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
             <span className="text-xs font-mono font-bold">{currentLang.label}</span>
           </button>
 
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2.5 rounded-2xl border ${
-              isDark ? "border-white/[0.08] bg-white/[0.04] text-white" : "border-slate-200 bg-white text-slate-800 shadow-2xs"
-            }`}
-            aria-label="Toggle Mobile Menu"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+          {siteSurface === "developer" && (
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className={`p-2.5 rounded-2xl border ${
+                isDark ? "border-white/[0.08] bg-white/[0.04] text-white" : "border-slate-200 bg-white text-slate-800 shadow-2xs"
+              }`}
+              aria-label="Toggle Mobile Menu"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          )}
         </div>
       </div>
 
@@ -329,7 +375,7 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
 
       {/* Mobile Drawer Navigation Menu - Premium Full Depth Card */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {siteSurface === "developer" && mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -339,37 +385,35 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
             }`}
           >
             <div className="px-4 py-8 flex flex-col gap-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`text-left text-base font-semibold py-3 px-4 rounded-xl transition-all ${
-                    isDark ? "hover:bg-white/[0.06] text-slate-300 hover:text-cyber-neon" : "hover:bg-slate-100 text-slate-700 hover:text-emerald-700"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-              <Link
-                to="/copywriting"
-                onClick={() => setMobileMenuOpen(false)}
-                className={`text-left text-base font-semibold py-3 px-4 rounded-xl transition-all ${
-                  isDark ? "hover:bg-white/[0.06] text-slate-300 hover:text-cyber-neon" : "hover:bg-slate-100 text-slate-700 hover:text-emerald-700"
-                }`}
-              >
-                {t.navCopywriting}
-              </Link>
-              <div className="h-[1px] bg-white/[0.05] my-2" />
-              <button
-                onClick={() => {
-                  triggerDownload();
-                  setMobileMenuOpen(false);
-                }}
-                className="w-full flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-gradient-to-r from-cyber-neon to-emerald-500 text-slate-900 font-bold"
-              >
-                <Download className="h-4 w-4" />
-                <span>{t.resumeDownload}</span>
-              </button>
+              {siteSurface === "developer" &&
+                navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`text-left text-base font-semibold py-3 px-4 rounded-xl transition-all ${
+                      isDark
+                        ? "hover:bg-white/[0.06] text-slate-300 hover:text-cyber-neon"
+                        : "hover:bg-slate-100 text-slate-700 hover:text-emerald-700"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              {siteSurface === "developer" && (
+                <>
+                  <div className="h-[1px] bg-white/[0.05] my-2" />
+                  <button
+                    onClick={() => {
+                      triggerDownload();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl border border-white/10 text-slate-200 font-bold"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>{t.resumeDownload}</span>
+                  </button>
+                </>
+              )}
             </div>
           </motion.div>
         )}
