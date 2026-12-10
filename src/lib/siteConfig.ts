@@ -20,10 +20,10 @@ export const PERSON = {
   email: "khaledfaour718@gmail.com",
   telephone: "+963938796079",
   jobTitle: {
-    en: "Informatics Engineer & Full-Stack Developer",
-    ar: "مهندس معلوماتية ومطور Full-Stack",
-    de: "Informatikingenieur & Full-Stack-Entwickler",
-    nl: "Informatica-ingenieur & full-stack ontwikkelaar",
+    en: "Software Developer & Advertising Copywriter",
+    ar: "مطوّر برمجيات وكاتب محتوى إعلاني",
+    de: "Softwareentwickler & Werbetexter",
+    nl: "Softwareontwikkelaar & advertentietekstschrijver",
   },
   address: {
     locality: "Aleppo",
@@ -47,4 +47,5 @@ export const SITEMAP_PATHS = [
   "/works/block5-aleppo",
   "/works/e-menu",
   "/works/mbco-pack",
+  "/copywriting",
 ] as const;

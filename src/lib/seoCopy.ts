@@ -8,15 +8,15 @@ import { PERSON, SITE_ORIGIN } from "./siteConfig";
 import { workProjects, WorkProjectId } from "../workProjects";
 
 const homeTitle: Record<LanguageCode, string> = {
-  en: "Khaled Faour | Informatics Engineer & Full-Stack Developer | Portfolio",
-  ar: "خالد فاعور | مهندس معلوماتية ومطور Full-Stack | معرض الأعمال",
-  de: "Khaled Faour | Informatikingenieur & Full-Stack | Portfolio",
-  nl: "Khaled Faour | Informatica-ingenieur & full-stack | Portfolio",
+  en: "Khaled Faour | Software Developer & Advertising Copywriter | Portfolio",
+  ar: "خالد فاعور | مطوّر برمجيات وكاتب محتوى إعلاني | معرض الأعمال",
+  de: "Khaled Faour | Softwareentwickler & Werbetexter | Portfolio",
+  nl: "Khaled Faour | Softwareontwikkelaar & copywriter | Portfolio",
 };
 
 const homeDescription: Record<LanguageCode, string> = {
-  en: "Official portfolio of Khaled Faour (خالد فاعور) — Informatics engineer from Aleppo, Syria. School ERP graduation project, Block 5 complaints platform, MBCO Pack, e-menu, and live production apps. Hire for React, Next.js, TypeScript, and RTL Arabic UX.",
-  ar: "الموقع الرسمي للمهندس خالد فاعور — مهندس معلوماتية من حلب. مشروع تخرج ERP مدرسي، منصة شكاوى Block 5، MBCO Pack، قائمة إلكترونية، ومشاريع إنتاج. React وNext.js وTypeScript وتجربة عربية RTL.",
+  en: "Official portfolio of Khaled Faour (خالد فاعور) — Software developer & advertising copywriter, Informatics engineer from Aleppo. School ERP, Block 5, MBCO Pack, e-menu, and React/Next.js apps. Copywriting work at /copywriting.",
+  ar: "الموقع الرسمي لخالد فاعور — مطوّر برمجيات وكاتب محتوى إعلاني، مهندس معلوماتية من حلب. ERP مدرسي، Block 5، MBCO Pack، منيو إلكتروني، ومشاريع React/Next.js. أعمال الكتابة على /copywriting.",
   de: "Offizielles Portfolio von Khaled Faour — Informatikingenieur aus Aleppo. School-ERP, Block-5-Beschwerden, MBCO Pack, React, Next.js, TypeScript.",
   nl: "Officieel portfolio van Khaled Faour — informatica-ingenieur uit Aleppo. School-ERP, Block 5-klachtenplatform, MBCO Pack, React, Next.js.",
 };

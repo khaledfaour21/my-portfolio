@@ -11,6 +11,7 @@ import {
   getPlaySeo,
   getWorkSeo,
 } from "../lib/seoCopy";
+import { getCopywritingSeo } from "../lib/copywritingCopy";
 import { WorkProjectId, workProjects } from "../workProjects";
 
 function upsertMeta(
@@ -74,12 +75,16 @@ export function usePageSeo({ language, pathname, projectId }: PageSeoInput) {
     const workId = projectId as WorkProjectId | undefined;
     const hasWork = workId && workProjects[workId];
 
+    const isCopywriting =
+      pathname === "/copywriting" || pathname === "/copywriting/";
     const seo =
       hasWork && isPlay
         ? getPlaySeo(language, workId)
         : hasWork
           ? getWorkSeo(language, workId)
-          : getHomeSeo(language);
+          : isCopywriting
+            ? getCopywritingSeo(language)
+            : getHomeSeo(language);
 
     const canonical = `${SITE_ORIGIN}${seo.canonicalPath}`;
     const ogImage = ("ogImage" in seo && seo.ogImage) || DEFAULT_OG_IMAGE;

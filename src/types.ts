@@ -11,6 +11,7 @@ export interface Translatables {
   navSkills: string;
   navProjects: string;
   navContact: string;
+  navCopywriting: string;
   heroIntro: string;
   heroTitle: string;
   heroSubtitle: string;

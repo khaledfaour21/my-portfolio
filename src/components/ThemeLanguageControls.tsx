@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 import { Sun, Moon, Globe, Check, Download, Menu, X, ChevronDown, Award } from "lucide-react";
 import { LanguageCode } from "../types";
@@ -38,7 +39,7 @@ export default function ThemeLanguageControls({ language, setLanguage, isDark, s
     { id: "experience", label: t.navExperience },
     { id: "skills", label: t.navSkills },
     { id: "projects", label: t.navProjects },
-    { id: "contact", label: t.navContact }
+    { id: "contact", label: t.navContact },
   ];
 
   const triggerDownload = () => {
@@ -121,6 +122,17 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
               }`} />
             </button>
           ))}
+          <Link
+            to="/copywriting"
+            className={`font-mono text-xs uppercase tracking-widest transition-all relative py-2 group pb-1 font-semibold ${
+              isDark ? "text-slate-400 hover:text-cyber-neon" : "text-slate-600 hover:text-emerald-700"
+            }`}
+          >
+            <span>{t.navCopywriting}</span>
+            <span className={`absolute bottom-0 left-0 w-0 h-[1.5px] transition-all duration-350 ease-out group-hover:w-full ${
+              isDark ? "bg-cyber-neon" : "bg-emerald-600"
+            }`} />
+          </Link>
         </nav>
 
         {/* System Controls */}
@@ -338,6 +350,15 @@ React, Next.js, TypeScript, Tailwind CSS, Python (Django), Node.js, C#, SQL, Pri
                   {item.label}
                 </button>
               ))}
+              <Link
+                to="/copywriting"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-left text-base font-semibold py-3 px-4 rounded-xl transition-all ${
+                  isDark ? "hover:bg-white/[0.06] text-slate-300 hover:text-cyber-neon" : "hover:bg-slate-100 text-slate-700 hover:text-emerald-700"
+                }`}
+              >
+                {t.navCopywriting}
+              </Link>
               <div className="h-[1px] bg-white/[0.05] my-2" />
               <button
                 onClick={() => {
