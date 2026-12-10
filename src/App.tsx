@@ -16,6 +16,7 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import WorkProjectPage from "./pages/WorkProjectPage";
 import WorkProjectPlayPage from "./pages/WorkProjectPlayPage";
+import CopywritingPage from "./pages/CopywritingPage";
 import SeoManager from "./components/SeoManager";
 
 export default function App() {
@@ -111,6 +112,17 @@ export default function App() {
       <SeoManager language={language} />
       <Routes>
       <Route path="/" element={portfolioShell} />
+      <Route
+        path="/copywriting"
+        element={
+          <CopywritingPage
+            language={language}
+            setLanguage={setLanguage}
+            isDark={isDark}
+            setIsDark={setIsDark}
+          />
+        }
+      />
       <Route
         path="/works/:projectId"
         element={

@@ -16,6 +16,7 @@ const urls = [
   { loc: "/works/block5-aleppo", changefreq: "monthly", priority: "0.88" },
   { loc: "/works/e-menu", changefreq: "monthly", priority: "0.85" },
   { loc: "/works/mbco-pack", changefreq: "monthly", priority: "0.85" },
+  { loc: "/copywriting", changefreq: "weekly", priority: "0.92" },
 ];
 
 const body = urls
